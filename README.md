@@ -6,7 +6,7 @@
 
 The Northwind Analytics Platform is a business intelligence project built on the Northwind PostgreSQL database.
 
-The project aims to transform raw business data into meaningful insights through data exploration, data quality assessment, data cleaning, exploratory data analysis, and business performance analysis.
+The project aims to transform raw business data into meaningful insights through database exploration, data quality assessment, data cleaning, exploratory data analysis, and business performance analysis.
 
 It also aims to provide a centralized dashboard system where users can access different analytical reports through a unified web interface.
 
@@ -31,7 +31,7 @@ The platform is planned to include the following reports:
 2. **Sales & Orders Analysis:** Revenue trends, order performance, and discount analysis.
 3. **Products & Categories Analysis:** Product performance, category contribution, and inventory insights.
 4. **Customer Analysis:** Customer purchasing behavior, geographical distribution, and customer segmentation.
-5. **Shipping & Operations Analysis:** Shipping performance, delivery delays, and employee performance.
+5. **Shipping & Operations Analysis:** Shipping performance, shipping delays, and employee performance.
 6. **Supplier Analysis:** Supplier product portfolios, sales contribution, and inventory analysis.
 
 ## 🛠️ Technology Stack
@@ -59,14 +59,22 @@ The planned architecture consists of the following layers:
 
 ## ✅ Completed Work
 
-### Database Exploration
+### 1. Project Setup & Database Connection
+
+- Created the project structure and Python virtual environment.
+- Configured environment variables for database credentials.
+- Established a PostgreSQL database connection using Python and Psycopg2.
+
+### 2. Database Exploration
+
 - Retrieved 14 database tables and 92 columns.
 - Identified Primary Key and Foreign Key constraints.
 - Explored relationships between database tables.
 
-### Data Quality Assessment
+### 3. Data Quality Assessment
 
-Performed the following assessments:
+Performed the following assessments across all 14 tables:
+
 - Row Count Assessment.
 - Missing Values Assessment.
 - Full Row Duplicate Assessment.
@@ -76,21 +84,32 @@ Performed the following assessments:
 - Numeric Values Validation.
 - Foreign Key Integrity Assessment.
 
-The assessment identified potential data quality issues and documented the findings without modifying the original database.
+The findings were documented, and no original database records were modified or deleted during the assessment.
 
-### Core Tables Selection
+### 4. Data Cleaning & Preparation
 
-Selected seven core tables for the primary business analysis:
+- Selected relevant tables and columns for business analysis.
+- Handled date columns and prepared analysis-ready datasets.
+- Created revenue metrics, including gross revenue, discount amount, and net revenue.
+- Derived order preparation and shipping delay metrics.
+- Created product inventory status indicators.
+- Integrated related datasets to build a consolidated sales details dataset.
+- Validated dataset dimensions, duplicate records, and revenue calculations.
+- Exported the prepared datasets to Parquet files.
 
-- `orders`
-- `order_details`
-- `products`
-- `categories`
-- `customers`
-- `employees`
-- `shippers`
+### 5. Exploratory Data Analysis (EDA)
 
-Additional tables may be incorporated when required by specific analytical questions.
+Performed business analysis across the six planned analytical domains:
+
+- Executive Overview and business KPIs.
+- Sales and Orders Performance.
+- Product and Category Performance.
+- Inventory Analysis.
+- Customer Behavior and Segmentation.
+- Shipping and Operations Performance.
+- Supplier Performance and Inventory Analysis.
+
+Identified key business insights, including revenue trends, top-performing products and customers, inventory risks, discount patterns, and shipping performance.
 
 ## 📁 Project Structure
 
@@ -102,10 +121,16 @@ Northwind_Analytics_Platform/
 │   └── processed/
 │
 ├── notebooks/
-│   └── 02_data_quality_assessment.ipynb
+│   ├── 01_data_quality_assessment.ipynb
+│   ├── 02_data_cleaning.ipynb
+│   └── 03_exploratory_data_analysis.ipynb
 │
 ├── src/
 │   ├── database/
+│   │   ├── connection.py
+│   │   ├── exploration.py
+│   │   └── data_loader.py
+│   ├── quality/
 │   ├── cleaning/
 │   ├── analysis/
 │   └── reports/
@@ -129,28 +154,31 @@ Northwind_Analytics_Platform/
 
 One of the core requirements is ensuring that dashboards display updated database information.
 
-The planned implementation will use Flask APIs to retrieve current data from PostgreSQL and dynamically update dashboard components, preventing users from viewing outdated results.
+The planned implementation will use Flask APIs to retrieve current data from PostgreSQL and dynamically update dashboard components.
+
+The prepared Parquet datasets are currently used for offline analysis and EDA. The dashboard implementation will retrieve its data from the live database to avoid displaying outdated analytical results.
 
 ## 🚧 Project Status
 
 **In Progress**
 
-The project has successfully completed its initial setup, database connection, database exploration, and data quality assessment phases.
-
-**Completed:**
-- Project structure and environment setup.
-- PostgreSQL database connection using Python.
-- Database schema exploration, including tables, columns, and relationships.
-- Data quality assessment across all 14 database tables.
+**Completed Phases:**
+- Project setup and environment configuration.
+- PostgreSQL database connection.
+- Database schema exploration.
+- Data quality assessment.
+- Data cleaning and preparation.
+- Exploratory Data Analysis and business insights.
 
 **Current Phase:**
-- Data cleaning preparation and implementation.
+- EDA summary and dashboard planning.
 
 **Upcoming Phases:**
-- Exploratory Data Analysis (EDA).
-- Business KPI development and insights extraction.
+- Organizing reusable data quality, cleaning, and analysis functions.
 - Flask backend and API development.
-- Dynamic dashboard implementation.
+- Dynamic dashboard development.
+- Frontend integration and interactive reports.
+- Testing dynamic data updates and validating dashboard results.
 
 ## 👩‍💻 Author
 
