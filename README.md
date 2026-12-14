@@ -57,6 +57,41 @@ The planned architecture consists of the following layers:
 4. **Backend Layer:** Flask application and API endpoints.
 5. **Presentation Layer:** HTML, CSS, and JavaScript dashboards and reports.
 
+## ✅ Completed Work
+
+### Database Exploration
+- Retrieved 14 database tables and 92 columns.
+- Identified Primary Key and Foreign Key constraints.
+- Explored relationships between database tables.
+
+### Data Quality Assessment
+
+Performed the following assessments:
+- Row Count Assessment.
+- Missing Values Assessment.
+- Full Row Duplicate Assessment.
+- Primary Key Uniqueness Assessment.
+- Data Types Assessment.
+- Empty Strings and Whitespace Assessment.
+- Numeric Values Validation.
+- Foreign Key Integrity Assessment.
+
+The assessment identified potential data quality issues and documented the findings without modifying the original database.
+
+### Core Tables Selection
+
+Selected seven core tables for the primary business analysis:
+
+- `orders`
+- `order_details`
+- `products`
+- `categories`
+- `customers`
+- `employees`
+- `shippers`
+
+Additional tables may be incorporated when required by specific analytical questions.
+
 ## 📁 Project Structure
 
 ```text
@@ -67,6 +102,7 @@ Northwind_Analytics_Platform/
 │   └── processed/
 │
 ├── notebooks/
+│   └── 02_data_quality_assessment.ipynb
 │
 ├── src/
 │   ├── database/
@@ -99,7 +135,22 @@ The planned implementation will use Flask APIs to retrieve current data from Pos
 
 **In Progress**
 
-The project is currently in its setup and initial development phase. Data quality assessment, cleaning, analysis, backend development, and dashboard implementation are planned as subsequent stages.
+The project has successfully completed its initial setup, database connection, database exploration, and data quality assessment phases.
+
+**Completed:**
+- Project structure and environment setup.
+- PostgreSQL database connection using Python.
+- Database schema exploration, including tables, columns, and relationships.
+- Data quality assessment across all 14 database tables.
+
+**Current Phase:**
+- Data cleaning preparation and implementation.
+
+**Upcoming Phases:**
+- Exploratory Data Analysis (EDA).
+- Business KPI development and insights extraction.
+- Flask backend and API development.
+- Dynamic dashboard implementation.
 
 ## 👩‍💻 Author
 
