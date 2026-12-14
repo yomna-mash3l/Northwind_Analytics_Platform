@@ -53,7 +53,7 @@ The planned architecture consists of the following layers:
 
 1. **Database Layer:** PostgreSQL database.
 2. **Data Processing Layer:** Python-based data extraction, cleaning, and validation.
-3. **Analysis Layer:** SQL queries, Pandas, KPIs, and business insights.
+3. **Analysis Layer:** Reusable Python functions, KPIs, and business insights.
 4. **Backend Layer:** Flask application and API endpoints.
 5. **Presentation Layer:** HTML, CSS, and JavaScript dashboards and reports.
 
@@ -111,6 +111,23 @@ Performed business analysis across the six planned analytical domains:
 
 Identified key business insights, including revenue trends, top-performing products and customers, inventory risks, discount patterns, and shipping performance.
 
+### 6. Reusable Analysis Modules
+
+Organized business KPI calculations into reusable Python modules under `src/analysis/`.
+
+Implemented and tested six modules:
+
+- `executive.py`
+- `sales.py`
+- `products.py`
+- `customers.py`
+- `operations.py`
+- `suppliers.py`
+
+Each module contains reusable functions that accept DataFrames as inputs and return calculated business KPIs.
+
+All six modules were tested against the previously validated EDA results.
+
 ## 📁 Project Structure
 
 ```text
@@ -130,9 +147,19 @@ Northwind_Analytics_Platform/
 │   │   ├── connection.py
 │   │   ├── exploration.py
 │   │   └── data_loader.py
+│   │
 │   ├── quality/
 │   ├── cleaning/
+│   │
 │   ├── analysis/
+│   │   ├── __init__.py
+│   │   ├── executive.py
+│   │   ├── sales.py
+│   │   ├── products.py
+│   │   ├── customers.py
+│   │   ├── operations.py
+│   │   └── suppliers.py
+│   │
 │   └── reports/
 │
 ├── backend/
@@ -143,6 +170,8 @@ Northwind_Analytics_Platform/
 │   └── reports/
 │
 ├── tests/
+├── docs/
+│   └── dashboard_plan.md
 │
 ├── .env
 ├── .gitignore
@@ -163,22 +192,27 @@ The prepared Parquet datasets are currently used for offline analysis and EDA. T
 **In Progress**
 
 **Completed Phases:**
+
 - Project setup and environment configuration.
 - PostgreSQL database connection.
 - Database schema exploration.
 - Data quality assessment.
 - Data cleaning and preparation.
 - Exploratory Data Analysis and business insights.
+- Reusable business analysis modules and KPI functions.
 
 **Current Phase:**
-- EDA summary and dashboard planning.
+
+- Analysis layer organization and preparation for backend integration.
 
 **Upcoming Phases:**
-- Organizing reusable data quality, cleaning, and analysis functions.
-- Flask backend and API development.
-- Dynamic dashboard development.
-- Frontend integration and interactive reports.
-- Testing dynamic data updates and validating dashboard results.
+
+- Flask backend development.
+- PostgreSQL integration with Flask APIs.
+- Dynamic API testing and validation.
+- Frontend dashboard development.
+- Interactive reports and visualizations.
+- End-to-end testing to ensure dashboards reflect database updates.
 
 ## 👩‍💻 Author
 
