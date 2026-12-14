@@ -1,0 +1,13 @@
+README.md
+pyproject.toml
+northwind_analytics.egg-info/PKG-INFO
+northwind_analytics.egg-info/SOURCES.txt
+northwind_analytics.egg-info/dependency_links.txt
+northwind_analytics.egg-info/top_level.txt
+src/__init__.py
+src/cleaning/data_quality.py
+src/database/__init__.py
+src/database/connection.py
+src/database/data_loader.py
+src/database/exploration.py
+src/database/test_connection.py
