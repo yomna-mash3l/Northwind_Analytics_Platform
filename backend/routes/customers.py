@@ -257,7 +257,15 @@ def get_customer_country_analysis():
 
         country_analysis = pd.read_sql_query(
             """
-            WITH customer_sales AS (
+            WITH country_customers AS (
+                SELECT
+                    country,
+                    COUNT(customer_id) AS total_customers
+                FROM customers
+                GROUP BY country
+            ),
+
+            customer_sales AS (
                 SELECT
                     c.customer_id,
                     c.country,
@@ -276,37 +284,46 @@ def get_customer_country_analysis():
                 GROUP BY
                     c.customer_id,
                     c.country
+            ),
+
+            country_revenue AS (
+                SELECT
+                    country,
+                    SUM(total_revenue) AS total_revenue,
+                    AVG(total_revenue) AS average_revenue_per_customer
+                FROM customer_sales
+                GROUP BY country
             )
 
             SELECT
-                country,
-
-                COUNT(customer_id) AS total_customers,
+                cc.country,
+                cc.total_customers,
 
                 ROUND(
-                    SUM(total_revenue)::numeric,
+                    COALESCE(cr.total_revenue, 0)::numeric,
                     2
                 ) AS total_revenue,
 
                 ROUND(
-                    AVG(total_revenue)::numeric,
+                    cr.average_revenue_per_customer::numeric,
                     2
                 ) AS average_revenue_per_customer,
 
                 ROUND(
                     (
-                        SUM(total_revenue)
-                        / NULLIF(SUM(SUM(total_revenue)) OVER (), 0)
+                        cr.total_revenue
+                        / NULLIF(SUM(cr.total_revenue) OVER (), 0)
                         * 100
                     )::numeric,
                     2
                 ) AS revenue_percentage
 
-            FROM customer_sales
+            FROM country_customers cc
 
-            GROUP BY country
+            LEFT JOIN country_revenue cr
+                ON cc.country = cr.country
 
-            ORDER BY total_revenue DESC
+            ORDER BY total_revenue DESC NULLS LAST
             """,
             connection
         )

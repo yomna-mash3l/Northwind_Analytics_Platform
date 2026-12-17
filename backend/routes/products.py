@@ -57,6 +57,7 @@ def get_products_overview():
     finally:
         if connection:
             connection.close()
+
 @products_bp.route("/top-products")
 def get_top_products():
 
@@ -116,79 +117,8 @@ def get_top_products():
     finally:
         if connection:
             connection.close()
-@products_bp.route("/category-performance")
-def get_category_performance():
 
-    connection = None
 
-    try:
-        connection = get_db_connection()
-
-        category_performance = pd.read_sql_query(
-            """
-            WITH category_sales AS (
-                SELECT
-                    c.category_id,
-                    c.category_name,
-                    COUNT(DISTINCT p.product_id) AS total_products,
-
-                    SUM(
-                        od.unit_price * od.quantity * (1 - od.discount)
-                    ) AS total_revenue,
-
-                    SUM(od.quantity) AS total_quantity_sold
-
-                FROM categories c
-
-                JOIN products p
-                    ON c.category_id = p.category_id
-
-                JOIN order_details od
-                    ON p.product_id = od.product_id
-
-                GROUP BY
-                    c.category_id,
-                    c.category_name
-            )
-
-            SELECT
-                category_name,
-                total_products,
-
-                ROUND(total_revenue::numeric, 2)
-                    AS total_revenue,
-
-                total_quantity_sold,
-
-                ROUND(
-                    (
-                        total_revenue
-                        / SUM(total_revenue) OVER ()
-                        * 100
-                    )::numeric,
-                    2
-                ) AS revenue_percentage
-
-            FROM category_sales
-
-            ORDER BY total_revenue DESC
-            """,
-            connection
-        )
-
-        return jsonify(
-            category_performance.to_dict(orient="records")
-        )
-
-    except Exception as error:
-        return jsonify({
-            "status": "error",
-            "message": str(error)
-        }), 500
-
-    finally:
-        if connection:
-            connection.close()
 @products_bp.route("/inventory-analysis")
 def get_inventory_analysis():
 

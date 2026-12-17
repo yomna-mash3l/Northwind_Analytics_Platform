@@ -1,5 +1,6 @@
 
 from flask import Flask
+from flask_cors import CORS
 from routes.orders import orders_bp
 from routes.executive import executive_bp
 from routes.sales import sales_bp
@@ -9,6 +10,7 @@ from routes.operations import operations_bp
 from routes.suppliers import suppliers_bp
 
 app = Flask(__name__)
+CORS(app, origins=["http://127.0.0.1:5500"])
 
 app.register_blueprint(
     orders_bp,

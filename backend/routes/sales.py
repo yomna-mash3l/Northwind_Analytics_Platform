@@ -65,13 +65,13 @@ def get_monthly_revenue():
                     ROUND(
                         SUM(
                             od.unit_price * od.quantity * (1 - od.discount)
-                        )::numeric,
-                        2
+                        )::numeric,2
                     ) AS total_revenue,
                     COUNT(DISTINCT o.order_id) AS total_orders
                 FROM orders o
                 JOIN order_details od
                     ON o.order_id = od.order_id
+                WHERE o.order_date < '1998-05-01'
                 GROUP BY DATE_TRUNC('month', o.order_date)
                 ORDER BY DATE_TRUNC('month', o.order_date);
             """,
@@ -106,40 +106,19 @@ def get_category_revenue():
             SELECT
                 c.category_name,
                 ROUND(
-                    SUM(
-                        od.unit_price * od.quantity * (1 - od.discount)
-                    )::numeric,
-                    2
-                ) AS total_revenue,
-                SUM(od.quantity) AS total_quantity,
-                COUNT(DISTINCT o.order_id) AS total_orders,
-                ROUND(
-                    (
-                        SUM(
-                            od.unit_price * od.quantity * (1 - od.discount)
-                        )
-                        /
-                        SUM(
-                            SUM(
-                                od.unit_price * od.quantity * (1 - od.discount)
-                            )
-                        ) OVER ()
-                        * 100
-                    )::numeric,
-                    2
+                    SUM(od.unit_price * od.quantity * (1 - od.discount))::numeric,2) AS total_revenue,
+                    SUM(od.quantity) AS total_quantity,
+                    COUNT(DISTINCT o.order_id) AS total_orders,
+                    ROUND((SUM(od.unit_price * od.quantity * (1 - od.discount))/SUM(SUM(od.unit_price * od.quantity * (1 - od.discount))) OVER ()* 100)::numeric,2
                 ) AS revenue_percentage
 
             FROM order_details od
-
             JOIN products p
                 ON od.product_id = p.product_id
-
             JOIN categories c
                 ON p.category_id = c.category_id
-
             JOIN orders o
                 ON od.order_id = o.order_id
-
             GROUP BY c.category_id, c.category_name
 
             ORDER BY total_revenue DESC
@@ -162,6 +141,7 @@ def get_category_revenue():
             connection.close()
 
 
+
 @sales_bp.route("/country-revenue")
 def get_country_revenue():
     connection = None
@@ -173,29 +153,10 @@ def get_country_revenue():
             """
             SELECT
                 c.country,
-                ROUND(
-                    SUM(
-                        od.unit_price * od.quantity * (1 - od.discount)
-                    )::numeric,
-                    2
-                ) AS total_revenue,
+                ROUND(SUM(od.unit_price * od.quantity * (1 - od.discount))::numeric,2) AS total_revenue,
                 COUNT(DISTINCT o.order_id) AS total_orders,
                 COUNT(DISTINCT o.customer_id) AS total_customers,
-                ROUND(
-                    (
-                        SUM(
-                            od.unit_price * od.quantity * (1 - od.discount)
-                        )
-                        /
-                        SUM(
-                            SUM(
-                                od.unit_price * od.quantity * (1 - od.discount)
-                            )
-                        ) OVER ()
-                        * 100
-                    )::numeric,
-                    2
-                ) AS revenue_percentage
+                ROUND((SUM(od.unit_price * od.quantity * (1 - od.discount))/SUM(SUM(od.unit_price * od.quantity * (1 - od.discount))) OVER ()* 100)::numeric,2) AS revenue_percentage
 
             FROM orders o
 
