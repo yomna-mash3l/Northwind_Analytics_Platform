@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Northwind Analytics Platform</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Northwind</h2>
+                <p>Analytics Platform</p>
+            </div>
+
+            <nav>
+                <a href="index.html" class="active">Overview</a>
+                <a href="reports/sales.html">Sales Report</a>
+                <a href="reports/products.html">Products Report</a>
+                <a href="reports/customers.html">Customers Report</a>
+                <a href="reports/operations.html">Operations Report</a>
+                <a href="reports/suppliers.html">Suppliers Report</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="top-header">
+                <div>
+                    <h1>Business Overview</h1>
+                    <p>Welcome to Northwind Analytics Platform</p>
+                </div>
+            </header>
+
+            
+<section class="overview-section">
+    <div class="section-heading">
+        <div>
+            <h2>Business Performance</h2>
+            <p>Key metrics at a glance</p>
+        </div>
+    </div>
+
+    <div class="kpi-grid">
+
+        <div class="kpi-card">
+            <div class="kpi-icon">$
+            </div>
+            <p>Total Revenue</p>
+            <h3 id="total-revenue">Loading...</h3>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-icon">#</div>
+            <p>Total Orders</p>
+            <h3 id="total-orders">Loading...</h3>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-icon">U</div>
+            <p>Total Customers</p>
+            <h3 id="total-customers">Loading...</h3>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-icon">A</div>
+            <p>Average Order Value</p>
+            <h3 id="average-order-value">Loading...</h3>
+        </div>
+
+     </div>
+    </section>
+
+<section class="reports-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>Explore Reports</h2>
+            <p>Detailed insights across different business areas</p>
+        </div>
+    </div>
+
+    <div class="reports-grid">
+
+        <div class="report-card">
+            <h3>Sales Analytics</h3>
+            <p>Analyze revenue trends, sales performance and discounts.</p>
+            <a href="reports/sales.html">View Report →</a>
+        </div>
+
+        <div class="report-card">
+            <h3>Product Analytics</h3>
+            <p>Explore product performance, revenue contribution and inventory.</p>
+            <a href="reports/products.html">View Report →</a>
+        </div>
+
+        <div class="report-card">
+            <h3>Customer Analytics</h3>
+            <p>Understand customer value, behavior and purchase patterns.</p>
+            <a href="reports/customers.html">View Report →</a>
+        </div>
+
+        <div class="report-card">
+            <h3>Operations Analytics</h3>
+            <p>Monitor shipping performance and operational efficiency.</p>
+            <a href="reports/operations.html">View Report →</a>
+        </div>
+
+        <div class="report-card">
+            <h3>Supplier Analytics</h3>
+            <p>Evaluate suppliers and monitor inventory availability.</p>
+            <a href="reports/suppliers.html">View Report →</a>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+        </main>
+
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

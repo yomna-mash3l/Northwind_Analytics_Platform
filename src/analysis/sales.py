@@ -2,10 +2,7 @@
 def get_sales_kpis(orders, order_details):
 
     # Revenue metrics
-    gross_revenue = (
-        order_details["unit_price"] *
-        order_details["quantity"]
-    ).sum()
+    gross_revenue = (order_details["unit_price"] * order_details["quantity"]).sum()
 
     discount_amount = (
         order_details["unit_price"] *
