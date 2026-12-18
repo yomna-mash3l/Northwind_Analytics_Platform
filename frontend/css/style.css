@@ -1268,3 +1268,48 @@ body {
     grid-column: 1 / -1;
     width: 100%;
 }
+/* Overview - Fix KPI Section Width */
+.main-content > .overview-section:has(#total-revenue) {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+}
+/* All KPI Sections - Full Width */
+.main-content > .overview-section:has(.kpi-grid) {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+}
+.main-content > .kpi-section {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    min-width: 0;
+}
+/* Overview KPI Cards - Full Row */
+.main-content > .overview-section:has(#total-revenue) .kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    gap: 20px;
+}
+
+.main-content > .overview-section:has(#total-revenue) .kpi-card {
+    width: 100%;
+    min-width: 0;
+}
+/* Sales KPI Cards - Full Row */
+.main-content > .overview-section:has(#net-revenue) .kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    gap: 20px;
+}
+
+.main-content > .overview-section:has(#net-revenue) .kpi-card {
+    width: 100%;
+    min-width: 0;
+}
