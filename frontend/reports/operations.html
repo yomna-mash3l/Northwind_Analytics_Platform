@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operations Analytics | Northwind</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../vendor/chart.umd.js"></script>
+    <script src="../js/operations.js"></script>
+
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-logo">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <div class="brand-name">
+                        <h2>Northwind</h2>
+                        <p>Analytics Platform</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav>
+                <a href="../index.html">Overview</a>
+                <a href="sales.html">Sales Report</a>
+                <a href="products.html">Products Report</a>
+                <a href="customers.html">Customers Report</a>
+                <a href="operations.html" class="active">Operations Report</a>
+                <a href="suppliers.html">Suppliers Report</a>
+            </nav>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="top-header">
+                <div>
+                    <h1>Operations Analytics</h1>
+                    <p>Order fulfillment, shipping performance and operational efficiency</p>
+                </div>
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                    🌙
+                </button>
+            </header>
+                        
+            <section class="overview-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Operations Performance</h2>
+                        <p>Key order fulfillment and shipping metrics at a glance</p>
+                    </div>
+                </div>
+
+                <div class="kpi-grid">
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">#</div>
+                        <p>Total Orders</p>
+                        <h3 id="total-orders">Loading...</h3>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">✓</div>
+                        <p>Shipped Orders</p>
+                        <h3 id="shipped-orders">Loading...</h3>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">↗</div>
+                        <p>Unshipped Orders</p>
+                        <h3 id="unshipped-orders">Loading...</h3>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">!</div>
+                        <p>Late Orders</p>
+                        <h3 id="late-orders">Loading...</h3>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">%</div>
+                        <p>Late Shipping Rate</p>
+                        <h3 id="late-shipping-rate">Loading...</h3>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">⏱</div>
+                        <p>Average Preparation Time</p>
+                        <h3 id="average-preparation-days">Loading...</h3>
+                    </div>
+
+                </div>
+
+            </section>
+            
+            <!-- Shipping Status -->
+
+            <section class="overview-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Shipping Status Overview</h2>
+                        <p>Distribution of orders by shipping status</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="shippingStatusChart"></canvas>
+                </div>
+
+            </section>
+               <!-- Preparation Time Distribution -->
+
+                <section class="overview-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Order Preparation Time Distribution</h2>
+                            <p>Distribution of shipped orders by preparation duration</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="preparationTimeChart"></canvas>
+                    </div>
+
+                </section>
+                
+            
+            
+            
+            <!-- Shipping Company Performance -->
+
+            <section class="overview-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Shipping Company Performance</h2>
+                        <p>Comparison of shipping volume and late shipping rate across carriers</p>
+                    </div>
+                </div>
+
+                <div class="chart-container" style="height: 380px;">
+                    <canvas id="shippingCompanyChart"></canvas>
+                </div>
+
+            </section>
+            
+            
+             
+
+                <!-- Operations Insights -->
+                <section class="overview-section">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Operations Insights</h2>
+                            <p>Key findings and observations from operational data</p>
+                        </div>
+                    </div>
+
+                    <div class="insights-grid" id="operationsInsights">
+                        <!-- Insights will be loaded dynamically -->
+                    </div>
+                </section>
+
+        </main>
+
+    </div>
+<script src="../js/operations.js"></script>
+<script src="../js/theme.js"></script>
+</body>
+</html>
+
+
+

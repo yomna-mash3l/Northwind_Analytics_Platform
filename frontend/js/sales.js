@@ -65,14 +65,13 @@ async function loadMonthlyRevenueChart() {
                 datasets: [{
                     label: "Monthly Revenue",
                     data: revenues,
-                    borderColor: "#198F87",
-                    backgroundColor: "rgba(25, 143, 135, 0.12)",
+                    borderColor: "#486A82",
+                    backgroundColor: "rgba(72, 106, 130, 0.12)",
                     borderWidth: 3,
                     fill: true,
                     tension: 0.35,
                     pointRadius: 4,
-                    pointBackgroundColor: "#198F87"
-                }]
+                    pointBackgroundColor: "#243B53"     }]
             },
 
             options: {

@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suppliers Analytics | Northwind</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../vendor/chart.umd.js"></script>
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-logo">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="brand-name">
+                        <h2>Northwind</h2>
+                        <p>Analytics Platform</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav>
+                <a href="../index.html">Overview</a>
+                <a href="sales.html">Sales Report</a>
+                <a href="products.html">Products Report</a>
+                <a href="customers.html">Customers Report</a>
+                <a href="operations.html">Operations Report</a>
+                <a href="suppliers.html" class="active">Suppliers Report</a>
+            </nav>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="top-header">
+                <div>
+                    <h1>Suppliers Analytics</h1>
+                    <p>Supplier performance, revenue contribution and inventory status</p>
+                </div>
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                    🌙
+                </button>
+            </header>
+
+        <section class="overview-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Supplier Performance</h2>
+                    <p>Key supplier and inventory metrics at a glance</p>
+                </div>
+            </div>
+
+            <div class="kpi-grid">
+
+                <div class="kpi-card">
+                    <div class="kpi-icon">#</div>
+                    <p>Total Suppliers</p>
+                    <h3 id="total-suppliers">Loading...</h3>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-icon">#</div>
+                    <p>Total Products</p>
+                    <h3 id="total-products">Loading...</h3>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-icon">!</div>
+                    <p>Products Needing Reorder</p>
+                    <h3 id="products-needing-reorder">Loading...</h3>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-icon">!</div>
+                    <p>Out of Stock Products</p>
+                    <h3 id="out-of-stock-products">Loading...</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="overview-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Top 10 Suppliers by Revenue</h2>
+                    <p>Suppliers ranked by total net revenue generated from their products</p>
+                </div>
+            </div>
+
+            <div class="chart-container" style="height: 550px;">
+                <canvas id="topSuppliersRevenueChart"></canvas>
+            </div>
+
+        </section>
+
+        <section class="overview-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Supplier Inventory Status</h2>
+                    <p>Product stock distribution across suppliers</p>
+                </div>
+            </div>
+
+            <div class="chart-container" style="height: 550px;">
+                <canvas id="supplierInventoryChart"></canvas>
+            </div>
+
+        </section>
+
+        <section class="overview-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Supplier Stock Alerts</h2>
+                    <p>Products requiring replenishment or immediate attention</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Supplier</th>
+                            <th>Product</th>
+                            <th>Stock</th>
+                            <th>Reorder Level</th>
+                            <th>Units on Order</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="supplierStockAlerts">
+                        <tr>
+                            <td colspan="6">Loading alerts...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        
+
+        <section class="overview-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Supplier Insights</h2>
+                    <p>Key findings and performance highlights across suppliers</p>
+                </div>
+            </div>
+
+            <div id="supplierInsights" class="reports-grid">
+                <p>Loading insights...</p>
+            </div>
+
+        </section>
+
+
+
+
+
+        </main>
+
+    </div>
+
+    <script src="../js/suppliers.js"></script>
+    <script src="../js/theme.js"></script>
+</body>
+</html>

@@ -259,6 +259,9 @@ async function loadTopCustomers() {
         const revenues = topCustomers.map(
             customer => customer.total_revenue
         );
+        const revenuePercentages = topCustomers.map(
+        customer => customer.revenue_percentage
+        );
 
         const ctx = document
             .getElementById("topCustomersChart")
@@ -301,14 +304,18 @@ async function loadTopCustomers() {
 
                             label: function(context) {
 
-                                return "Revenue: $" +
-                                    context.parsed.x.toLocaleString(
-                                        "en-US",
-                                        {
+                                const index = context.dataIndex;
+
+                                return [
+                                    "Revenue: $" +
+                                        context.parsed.x.toLocaleString("en-US", {
                                             minimumFractionDigits: 2,
                                             maximumFractionDigits: 2
-                                        }
-                                    );
+                                        }),
+
+                                    "Revenue Share: " +
+                                        Number(revenuePercentages[index]).toFixed(2) + "%"
+                                ];
 
                             }
 
@@ -359,26 +366,46 @@ let customerRevenueConcentrationChart;
 
 async function loadCustomerRevenueConcentration() {
     try {
-        const response = await fetch(
-            "http://127.0.0.1:5000/api/customers/kpis"
-        );
+        const [kpiResponse, revenueResponse] = await Promise.all([
+            fetch("http://127.0.0.1:5000/api/customers/kpis"),
+            fetch("http://127.0.0.1:5000/api/customers/revenue-analysis")
+        ]);
 
-        if (!response.ok) {
+        if (!kpiResponse.ok || !revenueResponse.ok) {
             throw new Error("Failed to load revenue concentration.");
         }
 
-        const data = await response.json();
+        const data = await kpiResponse.json();
+        const revenueData = await revenueResponse.json();
+
+        const top35Customers = revenueData
+            .filter(customer => customer.total_revenue !== null)
+            .sort((a, b) => b.total_revenue - a.total_revenue)
+            .slice(0, 35);
+
+        const top35Contribution = top35Customers.reduce(
+            (sum, customer) => sum + Number(customer.total_revenue),
+            0
+        );
+
+        const totalRevenue = revenueData.reduce(
+            (sum, customer) =>
+                sum + Number(customer.total_revenue || 0),
+            0
+        );
 
         const labels = [
             "Top 5 Customers",
             "Top 10 Customers",
-            "Top 20 Customers"
+            "Top 20 Customers",
+            "Top 35 Customers"
         ];
 
         const contributions = [
             data.top_5_revenue_contribution,
             data.top_10_revenue_contribution,
-            data.top_20_revenue_contribution
+            data.top_20_revenue_contribution,
+            (top35Contribution / totalRevenue) * 100
         ];
 
         const ctx = document
@@ -435,7 +462,9 @@ async function loadCustomerRevenueConcentration() {
         console.error("Revenue Concentration Error:", error);
     }
 }
+
 loadCustomerRevenueConcentration();
+
 
 let customerFrequencyChart;
 
@@ -470,7 +499,9 @@ async function loadCustomerFrequency() {
                 datasets: [{
                     label: "Number of Customers",
                     data: customerCounts,
-                    backgroundColor: "#198F87",
+                    backgroundColor: labels.map(label =>
+                    label === "6-10 Orders" ? "#075B55" : "#9ADBD0"
+                ),
                     borderRadius: 6,
                     barThickness: 30
                 }]
@@ -489,7 +520,40 @@ async function loadCustomerFrequency() {
                                 return context.parsed.x + " Customers";
                             }
                         }
-                    }
+                    },
+                    afterDatasetsDraw(chart) {
+
+                    const { ctx } = chart;
+
+                    chart.data.datasets.forEach((dataset, datasetIndex) => {
+
+                        const meta = chart.getDatasetMeta(datasetIndex);
+
+                        meta.data.forEach((bar, index) => {
+
+                            const value = dataset.data[index];
+
+                            ctx.save();
+
+                            ctx.fillStyle = "#263746";
+                            ctx.font = "600 12px sans-serif";
+                            ctx.textAlign = "left";
+                            ctx.textBaseline = "middle";
+
+                            ctx.fillText(
+                                value,
+                                bar.x + 8,
+                                bar.y
+                            );
+
+                            ctx.restore();
+
+                        });
+
+                    });
+
+                }
+
                 },
                 scales: {
                     x: {
