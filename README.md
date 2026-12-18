@@ -1,16 +1,16 @@
 # Northwind Analytics Platform
 
-**A Python-Based Business Intelligence & Data Analytics Project**
+**An End-to-End Business Intelligence & Data Analytics Platform**
 
 ## 📌 Project Overview
 
-The Northwind Analytics Platform is a business intelligence project built on the Northwind PostgreSQL database.
+The Northwind Analytics Platform is an end-to-end business intelligence and data analytics project built using the Northwind PostgreSQL database.
 
-The project aims to transform raw business data into meaningful insights through database exploration, data quality assessment, data cleaning, exploratory data analysis, and business performance analysis.
+The project transforms raw business data into meaningful insights through database exploration, data quality assessment, data cleaning, exploratory data analysis (EDA), and business performance analysis.
 
-It also aims to provide a centralized dashboard system where users can access different analytical reports through a unified web interface.
+It also provides an integrated web-based dashboard system where users can explore business performance through interactive analytical reports covering sales, products, customers, operations, and suppliers.
 
-A key requirement of this project is **dynamic data integration**: dashboards should retrieve the latest available data from the database rather than display outdated, static results.
+A key design principle of this platform is **dynamic data integration**: dashboards retrieve current data from the PostgreSQL database through Flask APIs rather than relying on static analysis results.
 
 ## 🎯 Project Objectives
 
@@ -20,19 +20,21 @@ A key requirement of this project is **dynamic data integration**: dashboards sh
 - Clean and prepare data for reliable analysis.
 - Perform exploratory data analysis (EDA).
 - Calculate business KPIs and extract actionable insights.
-- Develop specialized analytical reports for different business domains.
-- Build a dynamic dashboard system that reflects database updates.
+- Develop reusable analytical modules for different business domains.
+- Build a Flask backend with dedicated API endpoints.
+- Develop interactive dashboards and reports.
+- Ensure dashboard metrics and visualizations reflect current database data.
 
-## 📊 Planned Analytical Reports
+## 📊 Analytical Reports
 
-The platform is planned to include the following reports:
+The platform includes six main analytical sections:
 
-1. **Executive Overview:** Key business KPIs and overall performance insights.
-2. **Sales & Orders Analysis:** Revenue trends, order performance, and discount analysis.
-3. **Products & Categories Analysis:** Product performance, category contribution, and inventory insights.
-4. **Customer Analysis:** Customer purchasing behavior, geographical distribution, and customer segmentation.
-5. **Shipping & Operations Analysis:** Shipping performance, shipping delays, and employee performance.
-6. **Supplier Analysis:** Supplier product portfolios, sales contribution, and inventory analysis.
+1. **Executive Overview:** Key business KPIs and an overview of overall performance.
+2. **Sales Analytics:** Revenue trends, sales performance, category contribution, geographical sales distribution, and discount analysis.
+3. **Product Analytics:** Product performance, revenue contribution, product lifecycle, and inventory status.
+4. **Customer Analytics:** Customer purchasing behavior, geographical distribution, top customers, and revenue concentration.
+5. **Operations Analytics:** Order shipping status, preparation time, shipping performance, and shipping company analysis.
+6. **Supplier Analytics:** Supplier revenue performance, product portfolios, inventory availability, and stock alerts.
 
 ## 🛠️ Technology Stack
 
@@ -42,22 +44,24 @@ The platform is planned to include the following reports:
 | PostgreSQL | Relational database |
 | Psycopg2 | Database connectivity |
 | Pandas & NumPy | Data manipulation and analysis |
-| Matplotlib & Seaborn | Data visualization |
-| Flask | Backend and API development |
-| HTML, CSS & JavaScript | Frontend and dashboard interface |
+| Matplotlib & Seaborn | Exploratory data visualization |
+| Flask | Backend and REST API development |
+| HTML & CSS | Dashboard structure and styling |
+| JavaScript | Dynamic frontend functionality |
+| Chart.js | Interactive dashboard visualizations |
 | Git & GitHub | Version control and project management |
 
 ## 🏗️ Project Architecture
 
-The planned architecture consists of the following layers:
+The platform follows a layered architecture:
 
-1. **Database Layer:** PostgreSQL database.
-2. **Data Processing Layer:** Python-based data extraction, cleaning, and validation.
-3. **Analysis Layer:** Reusable Python functions, KPIs, and business insights.
-4. **Backend Layer:** Flask application and API endpoints.
-5. **Presentation Layer:** HTML, CSS, and JavaScript dashboards and reports.
+1. **Database Layer:** PostgreSQL database containing the Northwind business data.
+2. **Data Processing Layer:** Python-based database connectivity, data exploration, quality assessment, and cleaning.
+3. **Analysis Layer:** Reusable Python modules responsible for calculating business KPIs and generating analytical insights.
+4. **Backend Layer:** Flask application exposing dedicated API endpoints for each analytical domain.
+5. **Presentation Layer:** HTML, CSS, and JavaScript dashboards that consume backend APIs and render interactive visualizations.
 
-## ✅ Completed Work
+## ✅ Implemented Work
 
 ### 1. Project Setup & Database Connection
 
@@ -67,13 +71,14 @@ The planned architecture consists of the following layers:
 
 ### 2. Database Exploration
 
-- Retrieved 14 database tables and 92 columns.
+- Retrieved and explored 14 database tables containing 92 columns.
 - Identified Primary Key and Foreign Key constraints.
 - Explored relationships between database tables.
+- Examined table dimensions, column names, and data types.
 
 ### 3. Data Quality Assessment
 
-Performed the following assessments across all 14 tables:
+Performed data quality assessments across all 14 tables, including:
 
 - Row Count Assessment.
 - Missing Values Assessment.
@@ -95,27 +100,27 @@ The findings were documented, and no original database records were modified or 
 - Created product inventory status indicators.
 - Integrated related datasets to build a consolidated sales details dataset.
 - Validated dataset dimensions, duplicate records, and revenue calculations.
-- Exported the prepared datasets to Parquet files.
+- Exported prepared datasets to Parquet files for offline analysis and EDA.
 
 ### 5. Exploratory Data Analysis (EDA)
 
-Performed business analysis across the six planned analytical domains:
+Performed exploratory and business analysis across the platform's analytical domains:
 
 - Executive Overview and business KPIs.
 - Sales and Orders Performance.
 - Product and Category Performance.
 - Inventory Analysis.
-- Customer Behavior and Segmentation.
+- Customer Behavior and Geographical Distribution.
 - Shipping and Operations Performance.
 - Supplier Performance and Inventory Analysis.
 
-Identified key business insights, including revenue trends, top-performing products and customers, inventory risks, discount patterns, and shipping performance.
+Identified business insights related to revenue trends, top-performing products and customers, inventory risks, discount patterns, and shipping performance.
 
 ### 6. Reusable Analysis Modules
 
 Organized business KPI calculations into reusable Python modules under `src/analysis/`.
 
-Implemented and tested six modules:
+Implemented and tested six analytical modules:
 
 - `executive.py`
 - `sales.py`
@@ -124,23 +129,48 @@ Implemented and tested six modules:
 - `operations.py`
 - `suppliers.py`
 
-Each module contains reusable functions that accept DataFrames as inputs and return calculated business KPIs.
+Each module contains reusable functions responsible for calculating business metrics and generating analytical results.
 
 All six modules were tested against the previously validated EDA results.
+
+### 7. Flask Backend & API Development
+
+- Developed a Flask backend application.
+- Organized API endpoints using Flask Blueprints.
+- Implemented dedicated routes for the six analytical domains.
+- Integrated the backend with PostgreSQL.
+- Developed APIs to retrieve business KPIs, chart data, and analytical insights.
+- Enabled dynamic data retrieval so dashboard components reflect current database information.
+
+### 8. Interactive Dashboard Development
+
+Developed a web-based dashboard using HTML, CSS, JavaScript, and Chart.js.
+
+Implemented six dashboard sections:
+
+- Executive Overview.
+- Sales Report.
+- Products Report.
+- Customers Report.
+- Operations Report.
+- Suppliers Report.
+
+Additional frontend features include:
+
+- Dynamic KPI cards.
+- Interactive charts and visualizations.
+- Business insights and analytical summaries.
+- Customer geographical distribution map.
+- Supplier inventory and stock alert tables.
+- Responsive dashboard layouts.
+- Light and dark display modes.
 
 ## 📁 Project Structure
 
 ```text
 Northwind_Analytics_Platform/
 │
-├── data/
-│   ├── raw/
-│   └── processed/
-│
 ├── notebooks/
-│   ├── 01_data_quality_assessment.ipynb
-│   ├── 02_data_cleaning.ipynb
-│   └── 03_exploratory_data_analysis.ipynb
 │
 ├── src/
 │   ├── database/
@@ -151,27 +181,46 @@ Northwind_Analytics_Platform/
 │   ├── quality/
 │   ├── cleaning/
 │   │
-│   ├── analysis/
-│   │   ├── __init__.py
-│   │   ├── executive.py
-│   │   ├── sales.py
-│   │   ├── products.py
-│   │   ├── customers.py
-│   │   ├── operations.py
-│   │   └── suppliers.py
-│   │
-│   └── reports/
+│   └── analysis/
+│       ├── executive.py
+│       ├── sales.py
+│       ├── products.py
+│       ├── customers.py
+│       ├── operations.py
+│       └── suppliers.py
 │
 ├── backend/
+│   ├── app.py
+│   └── routes/
+│       ├── executive.py
+│       ├── sales.py
+│       ├── products.py
+│       ├── customers.py
+│       ├── operations.py
+│       └── suppliers.py
 │
 ├── frontend/
 │   ├── css/
+│   │   └── style.css
+│   │
 │   ├── js/
-│   └── reports/
-│
-├── tests/
-├── docs/
-│   └── dashboard_plan.md
+│   │   ├── main.js
+│   │   ├── sales.js
+│   │   ├── products.js
+│   │   ├── customers.js
+│   │   ├── operations.js
+│   │   ├── suppliers.js
+│   │   └── theme.js
+│   │
+│   ├── reports/
+│   │   ├── sales.html
+│   │   ├── products.html
+│   │   ├── customers.html
+│   │   ├── operations.html
+│   │   └── suppliers.html
+│   │
+│   ├── vendor/
+│   └── index.html
 │
 ├── .env
 ├── .gitignore
@@ -179,41 +228,84 @@ Northwind_Analytics_Platform/
 └── README.md
 ```
 
-## 🔄 Dynamic Dashboard Requirement
+## 🔄 Dynamic Dashboard Integration
 
-One of the core requirements is ensuring that dashboards display updated database information.
+A core requirement of the project is ensuring that dashboard components display up-to-date information from the PostgreSQL database.
 
-The planned implementation will use Flask APIs to retrieve current data from PostgreSQL and dynamically update dashboard components.
+The platform implements this through Flask APIs:
 
-The prepared Parquet datasets are currently used for offline analysis and EDA. The dashboard implementation will retrieve its data from the live database to avoid displaying outdated analytical results.
+- The frontend sends requests to the backend.
+- Flask retrieves the required data from PostgreSQL.
+- Python processes and calculates the requested business metrics.
+- The API returns structured results.
+- JavaScript dynamically updates KPI cards, charts, tables, and insights.
 
-## 🚧 Project Status
+Prepared Parquet datasets are used for offline analysis and EDA, while the dashboard retrieves its data dynamically from the live database.
 
-**In Progress**
+This separation ensures that the analytical exploration workflow does not interfere with the dashboard's live data integration.
 
-**Completed Phases:**
+## 🚀 Running the Project
+
+### 1. Clone the Repository
+
+```bash
+git clone <repository-url>
+cd Northwind_Analytics_Platform
+```
+
+### 2. Create and Activate a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+On Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure the Database
+
+- Create a PostgreSQL database.
+- Import the Northwind database.
+- Configure the database connection credentials in your `.env` file according to the application's connection settings.
+
+### 5. Start the Backend
+
+```bash
+python backend/app.py
+```
+
+### 6. Launch the Frontend
+
+Open `frontend/index.html` using a local development server, such as VS Code Live Server.
+
+## 📌 Project Status
+
+**Core Platform Implemented**
+
+Implemented components:
 
 - Project setup and environment configuration.
-- PostgreSQL database connection.
-- Database schema exploration.
+- PostgreSQL database connectivity.
+- Database exploration and schema assessment.
 - Data quality assessment.
 - Data cleaning and preparation.
 - Exploratory Data Analysis and business insights.
-- Reusable business analysis modules and KPI functions.
-
-**Current Phase:**
-
-- Analysis layer organization and preparation for backend integration.
-
-**Upcoming Phases:**
-
-- Flask backend development.
-- PostgreSQL integration with Flask APIs.
-- Dynamic API testing and validation.
-- Frontend dashboard development.
-- Interactive reports and visualizations.
-- End-to-end testing to ensure dashboards reflect database updates.
+- Six reusable business analysis modules.
+- Flask backend and API endpoints.
+- PostgreSQL integration with the backend.
+- Six interactive dashboard sections.
+- Dynamic KPI cards, charts, tables, and insights.
+- Light and dark themes.
 
 ## 👩‍💻 Author
 
-Developed as a practical Business Intelligence and Data Analytics project.
+Developed as a practical end-to-end Business Intelligence and Data Analytics project.
